@@ -1,3 +1,9 @@
-# Optimizely Connector - AUTH_AND_CREDENTIALS.md
+# Optimizely Connector — Auth & Credentials Standard
 
-Standard documentation for Optimizely Connector in Imperal Cloud.
+**Compliance:** AUTH_AND_CREDENTIALS_STANDARD.md (B1–B10)
+
+## Схема аутентификации
+- **Метод:** Personal Access Token / OAuth 2.0 Bearer Token
+- **Хранение:** Секреты сохраняются изолированно в хранилище секретов платформы Imperal.
+- **Валидация:** При сохранении ключа выполняется тестовый запрос `GET /v2/projects`.
+- **Отключение:** Удаление локальных ключей без воздействия на аккаунт вендора.

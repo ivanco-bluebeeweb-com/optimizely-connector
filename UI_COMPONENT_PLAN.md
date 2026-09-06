@@ -1,3 +1,8 @@
-# Optimizely Connector - UI_COMPONENT_PLAN.md
+# Optimizely Connector — UI Component Plan
 
-Standard documentation for Optimizely Connector in Imperal Cloud.
+**Compliance:** UI_INTERFACE_STANDARD.md
+
+## Интерфейс
+- **Левый сайдбар:** Форма подключения на всю ширину контейнера, все инпуты с лейблами и контекстными плейсхолдерами.
+- **Центральная зона:** Карточки статуса подключения, таблица сущностей (проекты (/projects)), журнал операций.
+- **Модальные окна:** Предупреждения и подтверждения для любых деструктивных или модифицирующих действий.
