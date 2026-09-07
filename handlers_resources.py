@@ -10,7 +10,7 @@ from schemas import (
 from handlers_connection import resolve_client
 
 @chat.function("list_features", "List features in Optimizely.", action_type="read", chain_callable=True, event="optimizely-connector.list_features", effects=["read:features"], data_model=FeatureList)
-async def list_features(params: ListFeatureParams, ctx) -> ActionResult:
+async def list_features(ctx, params: ListFeatureParams) -> ActionResult:
     client = await resolve_client(ctx, params.connection_id)
     try:
         raw_items = await client.list_features(limit=params.limit)
@@ -24,7 +24,7 @@ async def list_features(params: ListFeatureParams, ctx) -> ActionResult:
         return ActionResult.error(f"Error listing features: {e}")
 
 @chat.function("get_feature", "Get details of one Feature in Optimizely.", action_type="read", chain_callable=True, event="optimizely-connector.get_feature", effects=["read:feature"], data_model=FeatureRecord)
-async def get_feature(params: GetFeatureParams, ctx) -> ActionResult:
+async def get_feature(ctx, params: GetFeatureParams) -> ActionResult:
     client = await resolve_client(ctx, params.connection_id)
     try:
         r = await client.get_feature(params.feature_id)
@@ -35,7 +35,7 @@ async def get_feature(params: GetFeatureParams, ctx) -> ActionResult:
         return ActionResult.error(f"Error retrieving Feature: {e}")
 
 @chat.function("audit_feature_health", "Audit health of Optimizely features and connectivity.", action_type="read", chain_callable=True, event="optimizely-connector.audit_feature_health", effects=["read:audit"], data_model=AuditHealthReport)
-async def audit_feature_health(params: ConnectionIdParams, ctx) -> ActionResult:
+async def audit_feature_health(ctx, params: ConnectionIdParams) -> ActionResult:
     client = await resolve_client(ctx, params.connection_id)
     try:
         items = await client.list_features(limit=50)
